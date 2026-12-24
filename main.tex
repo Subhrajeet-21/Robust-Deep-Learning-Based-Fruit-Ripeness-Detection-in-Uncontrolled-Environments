@@ -1,0 +1,16 @@
+% Compile with pdfLaTeX. The included PDF already excludes the first page.
+\documentclass[a4paper]{article}
+\usepackage{graphicx}
+\usepackage[margin=0pt]{geometry}
+\pagestyle{empty}
+\hoffset=-1in\voffset=-1in
+\pdfminorversion=7
+\pdfinclusioncopyfonts=1
+\begin{document}
+\newcount\sheet
+\sheet=1
+\loop
+  \shipout\hbox{\includegraphics[page=\the\sheet]{report-pages.pdf}}
+  \advance\sheet by 1
+\ifnum\sheet<73\repeat
+\end{document}
